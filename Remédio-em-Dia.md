@@ -1,5 +1,3 @@
-# Remédio em Dia
-
 ## Índice
 - Objetivo Geral
 - Objetivo Específico
