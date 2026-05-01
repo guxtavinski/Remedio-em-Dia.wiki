@@ -1,5 +1,3 @@
-# Controle de Risco
-
 ## 1. Objetivo
 
 Definir ações de controle baseadas em testes para mitigar os modos de falha identificados na análise FMEA.
