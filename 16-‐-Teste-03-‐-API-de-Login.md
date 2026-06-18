@@ -287,18 +287,6 @@ pm.test("Mensagem de sucesso", function () {
 
 ---
 
-## Arquivos de automacao
-
-- [api_tests.robot](api_tests.robot)
-
-## Comandos de execucao
-
-```bash
-robot api_tests.robot
-```
-
----
-
 ## Resultados dos Testes de API
 
 ### Ambiente de Testes
