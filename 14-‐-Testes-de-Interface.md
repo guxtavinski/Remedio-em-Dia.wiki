@@ -1,171 +1,92 @@
-# Testes de Interface
+# TESTE DE INTERFACE WEB – PARTICIONAMENTO DE EQUIVALÊNCIA
 
-## Teste de Interface 01 – Validação do Campo E-mail
+## Interface
 
-### Técnica Utilizada
+Tela de Login – Remédio em Dia
 
-Partição de Equivalência
+---
 
-### Objetivo
+# Modelagem – Particionamento de Equivalência
 
-Validar o comportamento do sistema para diferentes entradas no campo e-mail.
+## Funcionalidade
 
-### Partições de Equivalência
+Login de usuário
 
-| Partição | Descrição | Resultado Esperado |
-|-----------|-----------|-----------|
-| P1 | E-mail em formato inválido | E-mail inválido |
-| P2 | E-mail válido não cadastrado | Credenciais inválidas |
-| P3 | E-mail válido cadastrado | Depende da senha |
+### Partições de Equivalência – E-mail e Senha
 
-### Casos de Teste
+| Índice | Partição | Descrição | Resultado Esperado |
+|----------|----------|----------|----------|
+| P1 | E-mail inválido | E-mail sem formato válido | E-mail inválido |
+| P2 | E-mail válido não cadastrado | E-mail com formato válido, mas inexistente na base | Credenciais inválidas |
+| P3 | E-mail válido e cadastrado | E-mail existente na base | Depende da senha |
+| P4 | Senha incorreta | Senha não correspondente ao usuário informado | Credenciais inválidas |
+| P5 | Senha correta | Senha correspondente ao usuário informado | Login realizado com sucesso |
 
-#### CT01 – E-mail inválido
+---
 
-**Entrada**
+# Casos de Teste Derivados das Partições de Equivalência
 
-```text
-Email: joaoemail.com
-Senha: senha123
-```
+## CT01 – Validação da Partição P1
 
-**Resultado Esperado**
+| Campo | Valor |
+|---------|---------|
+| E-mail | joaoemail.com |
+| Senha | senha123 |
 
-```text
+**Resultado esperado:**
+
 E-mail inválido
-```
 
 ---
 
-#### CT02 – E-mail válido não cadastrado
+## CT02 – Validação da Partição P2
 
-**Entrada**
+| Campo | Valor |
+|---------|---------|
+| E-mail | naoexiste@email.com |
+| Senha | senha123 |
 
-```text
-Email: naoexiste@email.com
-Senha: senha123
-```
+**Resultado esperado:**
 
-**Resultado Esperado**
-
-```text
 Credenciais inválidas
-```
 
 ---
 
-## Teste de Interface 02 – Processo de Autenticação
+## CT03 – Validação das Partições P3 e P5
 
-### Técnica Utilizada
+| Campo | Valor |
+|---------|---------|
+| E-mail | joao@email.com |
+| Senha | senha123 |
 
-Partição de Equivalência
+**Resultado esperado:**
 
-### Objetivo
-
-Validar a autenticação utilizando credenciais válidas e inválidas.
-
-### Partições de Equivalência
-
-| Partição | Descrição | Resultado Esperado |
-|-----------|-----------|-----------|
-| P4 | Senha incorreta | Credenciais inválidas |
-| P5 | Senha correta | Login realizado com sucesso |
-
-### Casos de Teste
-
-#### CT03 – Login com sucesso
-
-**Entrada**
-
-```text
-Email: joao@email.com
-Senha: senha123
-```
-
-**Resultado Esperado**
-
-```text
 Login realizado com sucesso
-```
 
 ---
 
-#### CT04 – Senha incorreta
+## CT04 – Validação da Partição P4
 
-**Entrada**
+| Campo | Valor |
+|---------|---------|
+| E-mail | joao@email.com |
+| Senha | senhaerrada |
 
-```text
-Email: joao@email.com
-Senha: senhaerrada
-```
+**Resultado esperado:**
 
-**Resultado Esperado**
-
-```text
 Credenciais inválidas
-```
 
 ---
 
-# Implementação Automatizada
+# Implementação – Robot Framework com SeleniumLibrary
 
-## Ferramenta
+## Suite de Teste – login.robot
 
-Robot Framework
+Arquivo disponível no repositório:
 
-## Arquivo de Automação
+`/login.robot`
 
-```text
-robot/login.robot
-```
+### Comando de execução
 
-## Casos Automatizados
-
-| Caso | Cenário |
-|--------|--------|
-| CT01 | E-mail inválido |
-| CT02 | E-mail não cadastrado |
-| CT03 | Login com sucesso |
-| CT04 | Senha incorreta |
-
----
-
-# Relatório de Execução
-
-## Ambiente de Testes
-
-- Ferramenta: Robot Framework
-- Navegador: Google Chrome
-- Ambiente: Localhost
-- URL: http://localhost:8080
-
-## Resultado da Execução
-
-| Caso | Resultado |
-|--------|--------|
-| CT01 | Aprovado |
-| CT02 | Aprovado |
-| CT03 | Aprovado |
-| CT04 | Aprovado |
-
-## Resumo dos Resultados
-
-| Total de Testes | Aprovados | Reprovados |
-|-----------------|-----------|------------|
-| 4 | 4 | 0 |
-
-## Evidências
-
-Os artefatos gerados durante a execução automatizada encontram-se armazenados no repositório:
-
-- `robot/report.html`
-- `robot/log.html`
-- `robot/output.xml`
-
-## Script Utilizado
-
-- `robot/login.robot`
-
-## Conclusão
-
-Os testes automatizados de interface foram executados com sucesso utilizando o Robot Framework. Todos os cenários modelados foram aprovados, demonstrando conformidade entre o comportamento esperado e o comportamento observado na interface web de autenticação do sistema.
+```bash
+robot login.robot
