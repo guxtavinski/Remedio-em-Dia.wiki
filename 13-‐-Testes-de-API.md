@@ -391,3 +391,572 @@ pm.test("Mensagem de credenciais inválidas", function () {
 ## Conclusão
 
 Os testes executados apresentaram conformidade com o comportamento esperado do endpoint `POST /login`, sem divergências entre resultado obtido e resultado esperado. O endpoint respondeu corretamente a todas as partições de equivalência definidas na modelagem.
+
+# Teste 02 – API de Cadastro de Medicamentos
+
+## MODELAGEM – TABELA DE DECISÃO
+
+### Endpoint
+
+`POST /medicamentos`
+
+### Técnica Utilizada
+
+**Tabela de Decisão**
+
+### Tabela de Decisão
+
+| Condição / Regra | CT01 | CT02 | CT03 | CT04 | CT05 | CT06 |
+|------------------|------|------|------|------|------|------|
+| R1 – Nome preenchido | S | N | S | S | S | N |
+| R2 – Dose preenchida | S | S | N | S | S | N |
+| R3 – Horário preenchido | S | S | S | N | S | N |
+| R4 – Data de início preenchida | S | S | S | S | N | N |
+| Resultado esperado | Cadastro realizado com sucesso | Nome obrigatório | Dose obrigatória | Horário obrigatório | Data de início obrigatória | Campos obrigatórios não preenchidos |
+
+### Casos de Teste
+
+#### CT01 – Todos os campos preenchidos
+
+```json
+{
+  "nome": "Paracetamol",
+  "dose": "500mg",
+  "horario": "08:00",
+  "dataInicio": "2026-06-17"
+}
+```
+
+**Resultado esperado**
+
+```
+Cadastro realizado com sucesso
+```
+
+---
+
+#### CT02 – Nome ausente
+
+```json
+{
+  "nome": "",
+  "dose": "500mg",
+  "horario": "08:00",
+  "dataInicio": "2026-06-17"
+}
+```
+
+**Resultado esperado**
+
+```
+Nome obrigatório
+```
+
+---
+
+#### CT03 – Dose ausente
+
+```json
+{
+  "nome": "Paracetamol",
+  "dose": "",
+  "horario": "08:00",
+  "dataInicio": "2026-06-17"
+}
+```
+
+**Resultado esperado**
+
+```
+Dose obrigatória
+```
+
+---
+
+#### CT04 – Horário ausente
+
+```json
+{
+  "nome": "Paracetamol",
+  "dose": "500mg",
+  "horario": "",
+  "dataInicio": "2026-06-17"
+}
+```
+
+**Resultado esperado**
+
+```
+Horário obrigatório
+```
+
+---
+
+#### CT05 – Data de início ausente
+
+```json
+{
+  "nome": "Paracetamol",
+  "dose": "500mg",
+  "horario": "08:00",
+  "dataInicio": ""
+}
+```
+
+**Resultado esperado**
+
+```
+Data de início obrigatória
+```
+
+---
+
+#### CT06 – Todos os campos ausentes
+
+```json
+{
+  "nome": "",
+  "dose": "",
+  "horario": "",
+  "dataInicio": ""
+}
+```
+
+**Resultado esperado**
+
+```
+Campos obrigatórios não preenchidos
+```
+
+---
+
+# DOCUMENTAÇÃO DO CADASTRO DE MEDICAMENTOS
+
+## Endpoint
+
+`POST /medicamentos`
+
+## Descrição
+
+Responsável pelo cadastro de medicamentos associados ao perfil de um idoso. Exige que todos os campos obrigatórios estejam preenchidos para realizar o registro.
+
+## Requisição
+
+### Headers
+
+| Header | Valor |
+|----------|----------|
+| Content-Type | application/json |
+| Authorization | Bearer {token} |
+
+### Body
+
+```json
+{
+  "nome": "string",
+  "dose": "string",
+  "horario": "HH:MM",
+  "dataInicio": "YYYY-MM-DD"
+}
+```
+
+## Respostas
+
+### 201 – Cadastro realizado com sucesso
+
+```json
+{
+  "status": "sucesso",
+  "mensagem": "Cadastro realizado com sucesso",
+  "dados": {
+    "idMedicamento": "m1n2o3p4",
+    "nome": "Paracetamol",
+    "dose": "500mg",
+    "horario": "08:00",
+    "dataInicio": "2026-06-17"
+  }
+}
+```
+
+### 400 – Nome obrigatório
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Nome obrigatório",
+  "codigoErro": "NOME_OBRIGATORIO",
+  "timestamp": "2026-06-17T10:15:30Z"
+}
+```
+
+### 400 – Dose obrigatória
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Dose obrigatória",
+  "codigoErro": "DOSE_OBRIGATORIA",
+  "timestamp": "2026-06-17T10:15:30Z"
+}
+```
+
+### 400 – Horário obrigatório
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Horário obrigatório",
+  "codigoErro": "HORARIO_OBRIGATORIO",
+  "timestamp": "2026-06-17T10:15:30Z"
+}
+```
+
+### 400 – Data de início obrigatória
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Data de início obrigatória",
+  "codigoErro": "DATA_INICIO_OBRIGATORIA",
+  "timestamp": "2026-06-17T10:15:30Z"
+}
+```
+
+### 400 – Campos obrigatórios não preenchidos
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Campos obrigatórios não preenchidos",
+  "codigoErro": "CAMPOS_OBRIGATORIOS",
+  "timestamp": "2026-06-17T10:15:30Z"
+}
+```
+
+### 401 – Não autorizado
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Token inválido ou ausente",
+  "codigoErro": "NAO_AUTORIZADO",
+  "timestamp": "2026-06-17T10:15:30Z"
+}
+```
+
+---
+
+# IMPLEMENTAÇÃO NO POSTMAN
+
+## Endpoint
+
+```http
+POST http://localhost:8080/medicamentos
+```
+
+### Configuração padrão da requisição
+
+#### Headers
+
+| Key | Value |
+|-------|-------|
+| Content-Type | application/json |
+| Authorization | Bearer token-ficticio-para-testes |
+
+#### Autenticação
+
+Endpoint protegido com Bearer Token, exigindo token JWT obtido pelo `POST /login`.
+
+---
+
+## CT01 – Todos os campos preenchidos
+
+### Body (Request)
+
+```json
+{
+  "nome": "Paracetamol",
+  "dose": "500mg",
+  "horario": "08:00",
+  "dataInicio": "2026-06-17"
+}
+```
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 201", function () {
+    pm.response.to.have.status(201);
+});
+
+pm.test("Mensagem de sucesso", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Cadastro realizado com sucesso");
+});
+```
+
+---
+
+## CT02 – Nome ausente
+
+### Body (Request)
+
+```json
+{
+  "nome": "",
+  "dose": "500mg",
+  "horario": "08:00",
+  "dataInicio": "2026-06-17"
+}
+```
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de nome obrigatório", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Nome obrigatório");
+});
+```
+
+---
+
+## CT03 – Dose ausente
+
+### Body (Request)
+
+```json
+{
+  "nome": "Paracetamol",
+  "dose": "",
+  "horario": "08:00",
+  "dataInicio": "2026-06-17"
+}
+```
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de dose obrigatória", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Dose obrigatória");
+});
+```
+
+---
+
+## CT04 – Horário ausente
+
+### Body (Request)
+
+```json
+{
+  "nome": "Paracetamol",
+  "dose": "500mg",
+  "horario": "",
+  "dataInicio": "2026-06-17"
+}
+```
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de horário obrigatório", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Horário obrigatório");
+});
+```
+
+---
+
+## CT05 – Data de início ausente
+
+### Body (Request)
+
+```json
+{
+  "nome": "Paracetamol",
+  "dose": "500mg",
+  "horario": "08:00",
+  "dataInicio": ""
+}
+```
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de data de início obrigatória", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Data de início obrigatória");
+});
+```
+
+---
+
+## CT06 – Todos os campos ausentes
+
+### Body (Request)
+
+```json
+{
+  "nome": "",
+  "dose": "",
+  "horario": "",
+  "dataInicio": ""
+}
+```
+
+### Tests
+
+```javascript
+pm.test("Status code deve ser 400", function () {
+    pm.response.to.have.status(400);
+});
+
+pm.test("Mensagem de campos obrigatórios", function () {
+    var json = pm.response.json();
+    pm.expect(json.mensagem).to.eql("Campos obrigatórios não preenchidos");
+});
+```
+
+---
+
+# RELATÓRIO DE EXECUÇÃO DE TESTES – API DE CADASTRO DE MEDICAMENTOS
+
+## Endpoint testado
+
+`POST /medicamentos`
+
+## Ambiente de testes
+
+- Ferramenta: Postman
+- Ambiente: Local (localhost)
+- Base URL: `http://localhost:8080`
+- Data de execução: 18/06/2026
+
+## Casos de Teste e Evidências
+
+### CT01 – Todos os campos preenchidos
+
+**Resultado esperado:** 201 – Cadastro realizado com sucesso  
+**Resultado obtido:** 201 – Cadastro realizado com sucesso  
+**Status:** Aprovado
+
+#### Evidência
+
+```json
+{
+  "status": "sucesso",
+  "mensagem": "Cadastro realizado com sucesso",
+  "dados": {
+    "idMedicamento": "m1n2o3p4",
+    "nome": "Paracetamol",
+    "dose": "500mg",
+    "horario": "08:00",
+    "dataInicio": "2026-06-17"
+  }
+}
+```
+
+### CT02 – Nome ausente
+
+**Resultado esperado:** 400 – Nome obrigatório  
+**Resultado obtido:** 400 – Nome obrigatório  
+**Status:** Aprovado
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Nome obrigatório",
+  "codigoErro": "NOME_OBRIGATORIO",
+  "timestamp": "2026-06-18T10:47:41.222Z"
+}
+```
+
+### CT03 – Dose ausente
+
+**Resultado esperado:** 400 – Dose obrigatória  
+**Resultado obtido:** 400 – Dose obrigatória  
+**Status:** Aprovado
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Dose obrigatória",
+  "codigoErro": "DOSE_OBRIGATORIA",
+  "timestamp": "2026-06-18T10:49:37.936Z"
+}
+```
+
+### CT04 – Horário ausente
+
+**Resultado esperado:** 400 – Horário obrigatório  
+**Resultado obtido:** 400 – Horário obrigatório  
+**Status:** Aprovado
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Horário obrigatório",
+  "codigoErro": "HORARIO_OBRIGATORIO",
+  "timestamp": "2026-06-18T10:50:15.572Z"
+}
+```
+
+### CT05 – Data de início ausente
+
+**Resultado esperado:** 400 – Data de início obrigatória  
+**Resultado obtido:** 400 – Data de início obrigatória  
+**Status:** Aprovado
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Data de início obrigatória",
+  "codigoErro": "DATA_INICIO_OBRIGATORIA",
+  "timestamp": "2026-06-18T10:50:52.724Z"
+}
+```
+
+### CT06 – Todos os campos ausentes
+
+**Resultado esperado:** 400 – Campos obrigatórios não preenchidos  
+**Resultado obtido:** 400 – Campos obrigatórios não preenchidos  
+**Status:** Aprovado
+
+```json
+{
+  "status": "erro",
+  "mensagem": "Campos obrigatórios não preenchidos",
+  "codigoErro": "CAMPOS_OBRIGATORIOS",
+  "timestamp": "2026-06-18T10:51:42.498Z"
+}
+```
+
+---
+
+## Resumo dos Resultados
+
+| Total de testes | Aprovados | Reprovados |
+|----------------|-----------|------------|
+| 6 | 6 | 0 |
+
+## Conclusão
+
+Os testes executados apresentaram conformidade com o comportamento esperado do endpoint `POST /medicamentos`, sem divergências entre resultado obtido e resultado esperado. O endpoint respondeu corretamente a todas as combinações de condições definidas na tabela de decisão.
