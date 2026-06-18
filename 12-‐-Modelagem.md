@@ -13,7 +13,7 @@ Cada caso de teste está documentado em uma seção própria.
 
 ---
 
-### TC01 — Partição de Equivalência (Login)
+### CT01 — Partição de Equivalência (Login)
 
 * **Tipo:** Aceite
 * **Técnica:** Partição de Equivalência
@@ -35,7 +35,7 @@ Cada caso de teste está documentado em uma seção própria.
 
 ---
 
-### TC02 — Tabela de Decisão (Cadastro de Medicamento)
+### CT02 — Tabela de Decisão (Cadastro de Medicamento)
 
 * **Tipo:** Aceite
 * **Técnica:** Tabela de Decisão
