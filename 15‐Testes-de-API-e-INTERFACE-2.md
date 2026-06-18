@@ -1,9 +1,4 @@
-
-# Testes Automatizados - API e Interface Web
-
----
-
-# Modelagem dos Testes de API
+# Teste 01 - API de Convite de Cuidador
 
 ## Endpoint: Convite de Cuidador
 
@@ -61,7 +56,7 @@ Este cuidador já está vinculado ao perfil
 
 ---
 
-# Endpoint: Confirmação de Dose
+# Teste 02 - Confirmação de Dose
 
 ### Endpoint
 
@@ -182,8 +177,9 @@ POST http://localhost:8080/doses/dose-001/confirmar
 ```
 
 ---
+# Testes de Interface Web
 
-# Modelagem dos Testes de Interface Web
+## Modelagem dos Testes de Interface Web
 
 | ID       | Funcionalidade                    | Requisito   | Resultado Esperado                              |
 | -------- | --------------------------------- | ----------- | ----------------------------------------------- |
